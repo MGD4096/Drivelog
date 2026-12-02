@@ -116,6 +116,8 @@ Legend: **[phone]** needs only the phone, **[car]** needs the car (or its head u
 - [ ] [phone] Turning "where each vehicle is parked" off: the next send has no coordinates.
 - [ ] [phone] "Send now" right after installing (before any change in Drivelog): within seconds "Sent …"; again with
       nothing changed: sent again.
+- [ ] [car] End a trip (switch the car off): the plugin shows "Sent …" at that time, with the trip's end values.
+- [ ] [phone] A day without trips or opening Drivelog: the plugin's "Sent …" is at most a day old (the daily job).
 - [ ] [phone] A wrong address: the plugin shows the error; Drivelog goes on as before.
 
 ## 8. Head unit

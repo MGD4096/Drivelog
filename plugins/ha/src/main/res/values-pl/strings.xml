@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_text">Wysyła stan Twoich pojazdów z Drivelog do Twojego Home Assistant: ostatnie wartości, miejsce parkowania i nadchodzące serwisy. Drivelog wysyła go przy każdej zmianie, najwyżej raz na minutę, i tylko pod adres poniżej.\n\nW Home Assistant wklej poniższą konfigurację do configuration.yaml i uruchom go ponownie: sensory pojawią się same.</string>
+    <string name="info_text">Wysyła stan Twoich pojazdów z Drivelog do Twojego Home Assistant: ostatnie wartości, miejsce parkowania i nadchodzące serwisy. Drivelog wysyła go przy każdej zmianie (najwyżej raz na minutę), od razu po zakończeniu przejazdu i co najmniej raz dziennie, nawet bez przejazdów; tylko pod adres poniżej.\n\nW Home Assistant wklej poniższą konfigurację do configuration.yaml i uruchom go ponownie: sensory pojawią się same.</string>
     <string name="url_label">Adres Home Assistant</string>
     <string name="webhook_label">Id webhooka (trudny do odgadnięcia: kto go zna, może na niego wysyłać)</string>
     <string name="send_label">Co wysyłać</string>

@@ -20,6 +20,7 @@ import dev.drivelog.car.CarTexts
 import dev.drivelog.core.car.CarForReminders
 import dev.drivelog.core.car.ReminderPlanner
 import dev.drivelog.core.car.VehicleSummary
+import dev.drivelog.plugin.Exports
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
 
@@ -69,13 +70,14 @@ object ReminderCheck {
     }
 }
 
-/** Runs [ReminderCheck] and the weekly [AutoBackup] about once a day, also after the phone restarts. */
+/** Runs [ReminderCheck], the weekly [AutoBackup] and the export to plugins ([Exports]) about once a day, also after the phone restarts. */
 class ReminderJobService : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         Thread({
             try {
                 ReminderCheck.run(applicationContext)
                 AutoBackup.runIfDue(applicationContext)
+                Exports.publishBlocking(applicationContext)     // once a day, even without trips: the export plugins stay current
             } finally {
                 jobFinished(params, false)
             }

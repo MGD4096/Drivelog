@@ -25,7 +25,8 @@ older other side.
 - Open parts are labels of `CarValues.PART_LABELS`, and `CarPart` in `core/car/OpenParts.kt` lists exactly the same.
 - One way out: export plugins (`CarPluginContract.ACTION_EXPORT`), receivers that get the state of all vehicles as
   JSON (`core/export/ExportState.kt`, format written in the contract) from `app/.../plugin/Exports.kt`, at most once a
-  minute, or at once when a plugin asks (`ACTION_EXPORT_REQUEST`, its "Send now"). New keys in that JSON are fine
+  minute, at once when a trip ends or a plugin asks (`ACTION_EXPORT_REQUEST`, its "Send now"), and once a day from
+  the daily job even without trips (each send carries a new `atMs`, so a plugin can tell it is fresh). New keys in that JSON are fine
   (plugins ignore unknown ones); raise its `format` only for a change they
   cannot ignore.
 - Two ways in: live during a trip (Drivelog binds `ICarPlugin`), and after it (`CarPluginContract.ACTION_READING`, a

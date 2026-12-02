@@ -56,11 +56,14 @@ object Exports {
         main.postDelayed({ worker.execute { send(app) } }, wait.coerceAtLeast(0L))
     }
 
-    /** Sends the state at once, whatever the last send: an export plugin asked for it ([ExportRequestReceiver]). */
+    /** Sends the state at once, whatever the last send: an export plugin asked for it ([ExportRequestReceiver]), or a trip ended. */
     fun publishNow(context: Context) {
         val app = context.applicationContext
         worker.execute { send(app) }
     }
+
+    /** Sends the state on the calling thread, for a background job that must finish before Android ends it. */
+    fun publishBlocking(context: Context) = send(context.applicationContext)
 
     private fun send(context: Context) {
         synchronized(this) {

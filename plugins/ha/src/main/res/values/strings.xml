@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Drivelog Home Assistant</string>
-    <string name="info_text">Sends your vehicles\' state from Drivelog to your Home Assistant: their latest values, where they are parked and the services coming up. Drivelog sends it whenever something changes, at most once a minute; it goes only to the address below.\n\nIn Home Assistant, paste the configuration below into configuration.yaml and restart: the sensors appear by themselves.</string>
+    <string name="info_text">Sends your vehicles\' state from Drivelog to your Home Assistant: their latest values, where they are parked and the services coming up. Drivelog sends it whenever something changes (at most once a minute), at once when a trip ends, and at least once a day even without trips; it goes only to the address below.\n\nIn Home Assistant, paste the configuration below into configuration.yaml and restart: the sensors appear by themselves.</string>
     <string name="url_label">Home Assistant\'s address</string>
     <string name="webhook_label">Webhook id (hard to guess: whoever knows it can send to it)</string>
     <string name="send_label">What to send</string>

@@ -21,6 +21,7 @@ import dev.drivelog.core.text.tr
 import dev.drivelog.core.trip.LiveSpeed
 import dev.drivelog.core.trip.TripRecorder
 import dev.drivelog.core.trip.TripStats
+import dev.drivelog.plugin.Exports
 import java.io.IOException
 import java.util.Locale
 
@@ -214,6 +215,7 @@ class TripService : Service() {
         }
         AppState.status = ServiceStatus(message = message)
         CarWidget.update(this)
+        Exports.publishNow(this)            // off the car: the export plugins (a home server) get the state at once
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
